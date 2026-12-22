@@ -1,25 +1,26 @@
 # Hola, soy Jaider 👋
 
-Desarrollador **Full Stack** con 3 años de experiencia, especializado en **integración de pasarelas de pago** y en construir aplicaciones web y APIs seguras.
+**Líder Técnico y Desarrollador Full Stack** con más de 3 años de experiencia. Construyo aplicaciones web, APIs y bases de datos, y hoy lidero técnicamente un equipo que trabaja sobre plataformas de pago.
 
-- 💳 Trabajo actualmente con pasarelas de pago en entornos productivos.
-- 🛠️ Construyo tiendas online, APIs REST y sistemas a medida.
-- 🌱 Ahora mismo: proyectos con Next.js, Spring Boot y Go.
+- 💳 Trabajo con plataformas de pago en producción, con foco en seguridad (PCI DSS, OWASP).
+- 🛠️ Hago aplicaciones a medida, paneles administrativos, APIs REST e integraciones.
 - 📫 Disponible para proyectos freelance.
+
+🌐 **Portafolio:** [jaider-valencia.onrender.com](https://jaider-valencia.onrender.com) · 💼 [LinkedIn](https://www.linkedin.com/in/jvalencias/)
 
 ## Tecnologías
 
-**Frontend:** Next.js · React · JavaScript  
-**Backend:** Java (Spring Boot) · Go · PHP  
-**Bases de datos:** PostgreSQL · MySQL · SQL Server · MongoDB  
-**Herramientas:** Git · AWS (básico)
+**Backend:** Java (Spring Boot) · Go · PHP (Laravel) · Node.js (NestJS) · Python (Flask)  
+**Frontend:** React · Next.js · TypeScript · JavaScript · Angular  
+**Bases de datos:** PostgreSQL · MySQL · SQL Server · Oracle · DynamoDB · MongoDB  
+**Herramientas:** Git · Docker · AWS · GitHub Actions · Render
 
 ## Proyectos destacados
 
-| Proyecto | Descripción | Tecnologías |
-|---|---|---|
-| Tienda online con pagos | E-commerce con checkout integrado a Wompi y Mercado Pago (modo pruebas) | Next.js, PostgreSQL |
-| Servicio de webhooks de pagos | Recibe y valida notificaciones de pago, evita duplicados y reintenta fallos | Go |
-| API de reservas | Gestión de citas para negocios con roles y autenticación JWT | Spring Boot, PostgreSQL, Docker |
+| Proyecto | Qué hace | Tecnologías | Enlaces |
+|---|---|---|---|
+| **Cuadre** | Conciliación mensual de pagos: cruza ventas, extracto bancario, retenciones y mayor contable, gestiona excepciones y genera el cierre en PDF y Excel. | Go, Gin, PostgreSQL, Next.js, TypeScript | [Demo](https://cuadre-8g4o.onrender.com) · [Código](https://github.com/Dragnell27/cuadre-app) |
+| **Constructor de módulos** | Panel low-code que genera módulos CRUD sobre bases de datos existentes, con conexiones cifradas, permisos por módulo y auditoría. | Go, Gin, GORM, PostgreSQL, Next.js, React | [Demo](https://constructor-modulos.onrender.com) · [Código](https://github.com/Dragnell27/constructor-modulos) |
+| **ZonaCero** | Coordina la ayuda en emergencias: reportes, necesidades, voluntarios e inventario de donaciones, con avisos push. | Python, Flask, PostgreSQL, JavaScript | [Demo](https://zonacero.onrender.com) · [Código](https://github.com/Dragnell27/zonacero) |
 
-> Los proyectos se irán publicando a medida que los termine.
+> Las demos están en el plan gratuito de Render: la primera visita puede tardar unos segundos mientras el servidor despierta.
