@@ -1,0 +1,59 @@
+# Mantiene despiertas las demos en Render (plan gratis) en horario de oficina de Colombia,
+# para que un cliente no espere el arranque en frío. Las rutas elegidas consultan la base de
+# datos, así que los proyectos de Supabase tampoco se pausan por inactividad.
+#
+# Horario (Colombia, UTC-5; GitHub usa UTC):
+#   lunes a viernes 9:00 a. m. – 2:00 p. m.  ->  14:00–18:55 UTC
+#   sábados         8:00 a. m. – 12:00 m.    ->  13:00–16:55 UTC
+# Unas 130 h al mes por servicio; con 5 servicios (~660 h) queda por debajo de las 750 h gratis de Render.
+# Para pausarlo: Actions > "Despertar demos" > "Disable workflow".
+name: Despertar demos
+
+on:
+  schedule:
+    - cron: "*/5 14-18 * * 1-5"
+    - cron: "*/5 13-16 * * 6"
+    # Una vez por semana reactiva el propio workflow: GitHub apaga los programados
+    # de un repositorio sin commits en 60 días.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: despertar-demos
+  cancel-in-progress: false
+
+jobs:
+  despertar:
+    if: github.event.schedule != '0 12 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Visitar demos
+        run: |
+          urls=(
+            "https://zonacero.onrender.com/donar"
+            "https://cuadre-8g4o.onrender.com/api/v1/health"
+            "https://constructor-modulos.onrender.com/"
+            "https://constructor-api-lvdz.onrender.com/health"
+          )
+          for u in "${urls[@]}"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 --retry 2 --retry-delay 10 "$u" || echo 000)
+            echo "$code  $u"
+            if [ "$code" -ge 400 ] || [ "$code" = "000" ]; then
+              echo "::warning::$u respondió $code"
+            fi
+          done
+
+  mantener-activo:
+    if: github.event.schedule == '0 12 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Reactivar el workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/despertar-demos.yml/enable"
